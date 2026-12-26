@@ -5,6 +5,10 @@ Sin Firebase, 100 % gratis.
 
 ## Cómo funciona
 
+> **Desde diciembre de 2026** las pantallas son nuevas y se publican en GitHub (repositorio `pre-juveniles-prueba`:
+> `apk.json` y `apk.html`), no en Apps Script. Apps Script sigue siendo el servidor de los datos.
+> Para volver a la app anterior: publicar `"origen":"servidor"` en `apk.json`.
+
 - **Una sola base de código:** la APK baja la app completa desde tu script (`PRE_apiAppApk` por `doPost`).
   Lo que cambiás en Apps Script le llega a la web y a la APK.
 - **Rápida y sin conexión:** la app queda guardada en el celular y abre al instante.

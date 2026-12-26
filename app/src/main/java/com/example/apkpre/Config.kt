@@ -12,6 +12,9 @@ object Config {
     /** Repositorio de GitHub donde se compila y publica la APK (actualizaciones de la parte Android). */
     const val GITHUB_REPO = "oscaralejandrojuarezleal-beep/pre-juveniles-apk"
 
+    /** Donde se publican las pantallas (GitHub Pages): apk.json dice la versión y apk.html es la app completa. */
+    const val PANTALLAS_URL = "https://oscaralejandrojuarezleal-beep.github.io/pre-juveniles-prueba/"
+
     /** Dirección interna desde donde el WebView carga la app (no es internet). */
     const val URL_INICIO = "https://appassets.androidplatform.net/index.html"
 

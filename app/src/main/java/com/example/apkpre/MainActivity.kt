@@ -134,9 +134,9 @@ class MainActivity : ComponentActivity() {
         Novedades.programar(this)
 
         val contenedor = FrameLayout(this)
-        contenedor.setBackgroundColor(Color.parseColor("#213C9C"))
+        contenedor.setBackgroundColor(Color.parseColor("#1A0B4B"))
         web = WebView(this)
-        web.setBackgroundColor(Color.parseColor("#213C9C"))
+        web.setBackgroundColor(Color.parseColor("#1A0B4B"))
         contenedor.addView(
             web,
             FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)

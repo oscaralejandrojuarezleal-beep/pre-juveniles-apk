@@ -2,8 +2,8 @@
 <resources>
 
     <style name="Theme.ApkPre" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">#FF213C9C</item>
-        <item name="android:colorPrimary">#FF213C9C</item>
+        <item name="android:windowBackground">#FF1A0B4B</item>
+        <item name="android:colorPrimary">#FF1A0B4B</item>
         <item name="android:colorAccent">#FF3158CF</item>
     </style>
 </resources>
