@@ -21,7 +21,7 @@ object Notificaciones {
     @Volatile var enPrimerPlano = false
 
     /** Avisos automáticos de la app (devocional, cumpleaños, capacitaciones). */
-    private val IDS_AVISOS = intArrayOf(2001, 2002, 2003)
+    private val IDS_AVISOS = intArrayOf(2001, 2002, 2003, 2004)
 
     /** Al abrir la app se quitan de la barra: ya los está viendo adentro. */
     fun limpiar(ctx: Context) {

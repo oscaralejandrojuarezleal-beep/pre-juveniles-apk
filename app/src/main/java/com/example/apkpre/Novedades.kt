@@ -21,6 +21,7 @@ import java.util.concurrent.TimeUnit
  * Avisos con la app cerrada (sin Firebase: los arma el propio celular).
  *  - A la mañana (7:30): devocional del día y cumpleaños de hoy.
  *  - A la noche (21:30): capacitaciones nuevas.
+ *  - Sólo a los administradores: cada 15 minutos, de 8 a 22, si subieron un devocional para aprobar.
  * En los dos horarios también se pone al día el calendario "PRE Juveniles" (si la persona lo activó).
  * Android puede correr la hora unos minutos para ahorrar batería.
  */
@@ -28,6 +29,7 @@ object Novedades {
 
     private const val MANANA = "pre_avisos_manana"
     private const val NOCHE = "pre_avisos_noche"
+    private const val APROBAR = "pre_avisos_aprobar"
 
     fun programar(ctx: Context) {
         val wm = WorkManager.getInstance(ctx)
@@ -41,6 +43,52 @@ object Novedades {
         }
         programarUno(ctx, MANANA, Config.HORA_MANANA, Config.MINUTO_MANANA, "manana")
         programarUno(ctx, NOCHE, Config.HORA_CHEQUEO, Config.MINUTO_CHEQUEO, "noche")
+        val aprobar = PeriodicWorkRequestBuilder<AvisosWorker>(15, TimeUnit.MINUTES)
+            .setInputData(workDataOf("momento" to "aprobar"))
+            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            .build()
+        wm.enqueueUniquePeriodicWork(APROBAR, ExistingPeriodicWorkPolicy.KEEP, aprobar)
+    }
+
+    /**
+     * Devocionales que esperan aprobación. A quien no es administrador se le pregunta una sola vez por día
+     * y por sesión, así no gasta batería ni datos.
+     */
+    fun avisosAprobar(ctx: Context) {
+        val h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        if (h !in 8..21 || Notificaciones.enPrimerPlano) return
+        val prefs = ctx.getSharedPreferences(Config.PREFS, Context.MODE_PRIVATE)
+        val token = prefs.getString("token", "") ?: ""
+        if (token.isBlank()) return
+        val marca = hoy() + "|" + token.hashCode()
+        if (prefs.getString("no_administra", "") == marca) return
+        val cuerpo = JSONObject().put("fn", "PRE_DEV_avisos").put("args", JSONArray().put(token)).toString()
+        val r = JSONObject(Red.post(Config.API_URL, cuerpo)).optJSONObject("r") ?: return
+        if (r.optString("status") != "OK") return
+        val d = r.optJSONObject("data") ?: return
+        if (!d.optBoolean("administra")) {
+            prefs.edit().putString("no_administra", marca).apply()
+            return
+        }
+        val lista = d.optJSONArray("pendientes") ?: JSONArray()
+        val avisados = (prefs.getString("devs_avisados", "") ?: "").split("|").toSet()
+        val vigentes = mutableListOf<String>()
+        val nuevos = mutableListOf<String>()
+        for (i in 0 until lista.length()) {
+            val x = lista.optJSONObject(i) ?: continue
+            vigentes.add(x.optString("id"))
+            if (x.optString("id") !in avisados) nuevos.add(x.optString("titulo"))
+        }
+        if (nuevos.isNotEmpty()) {
+            Notificaciones.mostrar(
+                ctx,
+                if (nuevos.size == 1) "🙏 Devocional para aprobar" else "🙏 " + nuevos.size + " devocionales para aprobar",
+                nuevos.joinToString("\n"),
+                2004,
+                "capacitaciones"
+            )
+        }
+        prefs.edit().putString("devs_avisados", vigentes.joinToString("|")).apply()
     }
 
     private fun programarUno(ctx: Context, nombre: String, hora: Int, minuto: Int, momento: String) {
@@ -136,6 +184,7 @@ object Novedades {
         for (i in 0 until caps.length()) {
             val c = caps.optJSONObject(i) ?: continue
             val id = c.optString("id")
+            if (id.startsWith("DEVP_")) continue // se avisan aparte, en el momento
             vigentes.add(id)
             if (id.isNotBlank() && id !in avisadas) nuevas.add(c.optString("titulo"))
         }
@@ -172,6 +221,10 @@ object Novedades {
 class AvisosWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result {
         return try {
+            if (inputData.getString("momento") == "aprobar") {
+                Novedades.avisosAprobar(applicationContext)
+                return Result.success()
+            }
             val datos = Novedades.pedirDatos(applicationContext) ?: return Result.success()
             if (Calendario.activo(applicationContext)) {
                 try {
