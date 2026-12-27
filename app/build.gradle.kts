@@ -67,6 +67,9 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.work.runtime.ktx)
+    // Firebase trae una versión vieja de fragment, incompatible con los permisos de la actividad.
+    implementation(libs.androidx.fragment)
+    implementation(libs.firebase.messaging)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

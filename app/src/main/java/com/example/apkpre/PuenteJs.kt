@@ -39,6 +39,10 @@ class PuenteJs(private val act: MainActivity) {
         prefs.edit().putString("token", token ?: "").apply()
     }
 
+    /** Identificador del equipo para los avisos al instante. Vacío: todavía no está (volver a pedir en unos segundos). */
+    @JavascriptInterface
+    fun avisosToken(): String = AvisosFirebase.token(act.applicationContext)
+
     /** Lo último que la app ya vio: evita avisar de noche algo que ya conocían. */
     @JavascriptInterface
     fun guardarManifiesto(json: String?) {

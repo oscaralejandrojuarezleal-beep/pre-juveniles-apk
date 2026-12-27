@@ -18,9 +18,10 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Avisos con la app cerrada (sin Firebase: los arma el propio celular).
+ * Avisos con la app cerrada (los arma el propio celular).
  *  - A la mañana (7:30): devocional del día y cumpleaños de hoy.
  *  - A la noche (21:30): capacitaciones nuevas.
+ *  - Al instante, sólo a los administradores: devocional para aprobar (llega por Firebase, ver AvisosFirebase.kt).
  * En los dos horarios también se pone al día el calendario "PRE Juveniles" (si la persona lo activó).
  * Android puede correr la hora unos minutos para ahorrar batería.
  */
@@ -41,6 +42,29 @@ object Novedades {
         }
         programarUno(ctx, MANANA, Config.HORA_MANANA, Config.MINUTO_MANANA, "manana")
         programarUno(ctx, NOCHE, Config.HORA_CHEQUEO, Config.MINUTO_CHEQUEO, "noche")
+        wm.cancelUniqueWork("pre_avisos_aprobar")
+    }
+
+    /** Lo que ya llegó al instante por Firebase no se repite a la noche. */
+    fun marcarAvisado(ctx: Context, id: String) {
+        if (id.isBlank()) return
+        val prefs = ctx.getSharedPreferences(Config.PREFS, Context.MODE_PRIVATE)
+        val ya = (prefs.getString("devs_avisados", "") ?: "").split("|").filter { it.isNotBlank() }
+        prefs.edit().putString("devs_avisados", (ya + ("DEVP_" + id)).takeLast(60).joinToString("|")).apply()
+    }
+
+    /** Respaldo de la noche: devocionales para aprobar que no llegaron por Firebase (equipo sin servicios de Google). */
+    private fun avisarPendientes(ctx: Context, caps: JSONArray) {
+        if (!enHorario("noche") || Notificaciones.enPrimerPlano) return
+        val prefs = ctx.getSharedPreferences(Config.PREFS, Context.MODE_PRIVATE)
+        val ya = (prefs.getString("devs_avisados", "") ?: "").split("|").toSet()
+        for (i in 0 until caps.length()) {
+            val c = caps.optJSONObject(i) ?: continue
+            val id = c.optString("id")
+            if (!id.startsWith("DEVP_") || id in ya) continue
+            Notificaciones.mostrar(ctx, "Devocional para aprobar", c.optString("titulo").substringAfter(": "), 2004, "capacitaciones")
+            marcarAvisado(ctx, id.removePrefix("DEVP_"))
+        }
     }
 
     private fun programarUno(ctx: Context, nombre: String, hora: Int, minuto: Int, momento: String) {
@@ -131,11 +155,13 @@ object Novedades {
         val prefs = ctx.getSharedPreferences(Config.PREFS, Context.MODE_PRIVATE)
         val avisadas = (prefs.getString("caps_avisadas", "") ?: "").split("|").filter { it.isNotBlank() }.toMutableSet()
         val caps = datos.optJSONArray("capacitaciones") ?: JSONArray()
+        avisarPendientes(ctx, caps)
         val nuevas = mutableListOf<String>()
         val vigentes = mutableSetOf<String>()
         for (i in 0 until caps.length()) {
             val c = caps.optJSONObject(i) ?: continue
             val id = c.optString("id")
+            if (id.startsWith("DEVP_")) continue // se avisan aparte
             vigentes.add(id)
             if (id.isNotBlank() && id !in avisadas) nuevas.add(c.optString("titulo"))
         }

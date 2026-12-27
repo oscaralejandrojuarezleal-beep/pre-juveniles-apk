@@ -1,7 +1,7 @@
 # APK PRE Juveniles CDL
 
 App Android (Kotlin) que muestra **la misma app de Apps Script**, guardada en el celular.
-Sin Firebase, 100 % gratis.
+100 % gratis. Firebase se usa sólo para los avisos a los administradores.
 
 ## Cómo funciona
 
