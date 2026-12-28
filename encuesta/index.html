@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a0f78"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>¿Con quién hablás? · PRE Juveniles</title><meta name="description" content="Una encuesta cortita de PRE Juveniles."><meta property="og:title" content="¿Con quién hablás?"><meta property="og:description" content="Una encuesta cortita de PRE Juveniles."><meta property="og:image" content="https://oscaralejandrojuarezleal-beep.github.io/pre-juveniles-apk/encuesta/icono-192.png">
+<link rel="icon" href="icono-192.png"><link rel="preload" href="titulo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Titulo;src:url(titulo.woff2) format("woff2");font-weight:300 700;font-display:swap}@font-face{font-family:Texto;src:url(texto.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}html{background:#0d0630;-webkit-text-size-adjust:100%}body{margin:0;color:#fff;font:500 17px/1.5 Texto,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#luz{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(38vmax 34vmax at 22% 24%,#ff2d8dbf,transparent 68%),radial-gradient(44vmax 40vmax at 82% 20%,#2f6bffd9,transparent 70%),radial-gradient(42vmax 38vmax at 76% 82%,#ff6a1fa6,transparent 68%),radial-gradient(46vmax 42vmax at 20% 84%,#7a3dffe6,transparent 70%)}
+h1,h2{font-family:Titulo,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;line-height:1.05;text-wrap:balance}h1{font-size:clamp(38px,10vw,56px)}h2{font-size:26px;margin-bottom:16px}p{margin:0}
+main{max-width:660px;margin:0 auto;padding:22px 14px calc(40px + env(safe-area-inset-bottom));display:grid;gap:16px}header{padding:6px 6px 8px}header img{width:46px;height:46px;border-radius:14px;margin-bottom:18px;display:block}header p{margin-top:12px;color:#e6dfff;max-width:46ch}
+section{background:linear-gradient(145deg,#ffffff26,#14084299 46%,#1408429e);border:1px solid #ffffff29;border-radius:26px;padding:22px 20px;box-shadow:0 18px 50px #06002861,inset 0 1px 0 #fff3;min-width:0}
+label,.et{display:grid;gap:6px;font-weight:700;font-size:15px;color:#e6dfff;min-width:0}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f3{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;margin:12px 0}
+select,input[type=text],input[type=date],textarea{font:600 17px/1.4 Texto,sans-serif;color:#fff;width:100%;min-width:0;min-height:52px;border-radius:16px;border:1px solid #ffffff4d;background:#ffffff1f;padding:12px 14px;appearance:none;-webkit-appearance:none}select{background:#ffffff1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;text-overflow:ellipsis}option{color:#1b0957;background:#fff}select:disabled{opacity:.5}input[type=date]{color-scheme:dark}textarea{min-height:230px;resize:vertical;font-weight:500;line-height:1.55;display:block}::placeholder{color:#cfc6f2;opacity:1}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b{font:750 18px Texto,sans-serif;min-height:60px;border-radius:19px;border:0;background:#fff;color:#240a6b;width:100%;cursor:pointer;box-shadow:0 14px 36px #0006}.b:active{transform:scale(.98)}.b:disabled{opacity:.65}.b.s{background:#ffffff24;color:#fff;box-shadow:none;border:1px solid #ffffff40}
+#mal{background:#ff2d6b;border-radius:16px;padding:13px 16px;font-weight:700}[hidden]{display:none!important}.web{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#fin{text-align:center;padding:44px 24px;display:grid;gap:16px}#fin h2{font-size:42px;margin:0}@media(max-width:360px){section{padding:20px 15px}.f2,.f3{gap:9px}select{padding-left:11px;padding-right:28px;background-position:right 10px center}}
+
+form{display:grid;gap:16px}.paso{animation:e .22s ease-out}@keyframes e{from{opacity:.3;transform:translateX(14px)}}@media(prefers-reduced-motion:reduce){.paso{animation:none}}
+#av{height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}#av i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffe14a,#ff2d8d);transition:width .25s}
+.ay{color:#ddd5fb;font-size:16px;margin:-6px 0 16px}.li{display:grid;gap:9px;margin-top:12px}.li.n{max-height:52vh;overflow:auto;overscroll-behavior:contain;padding-right:2px}
+.o{display:flex;gap:13px;align-items:center;min-height:56px;padding:10px 15px;border-radius:17px;border:1px solid #ffffff38;background:#ffffff17;font-weight:650;font-size:17px;color:#fff;cursor:pointer;line-height:1.3}.o input{width:24px;height:24px;margin:0;accent-color:#ff2d8d;flex:none}.o:has(input:checked){background:#fff;color:#240a6b}.o:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.sep{border-style:dashed}.fil{display:grid;grid-template-columns:auto 1fr;gap:10px}.fil .b.s{width:auto;padding:0 22px}</style></head>
+<body><div id="luz"></div><main>
+<header><img src="icono-192.png" alt="Casa de Luz"><h1>¿Con quién hablás?</h1><p id="in">Son cinco preguntas. Las respuestas las lee solamente Oscar: ni tus amigos ni los demás líderes ven lo que elegís.</p></header>
+<div id="av" hidden role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="5"><i></i></div>
+<section id="es"><p>Abriendo…</p></section>
+<form id="f" hidden novalidate></form>
+<section id="fin" hidden tabindex="-1"><h2>¡Gracias!</h2><p>Ya quedó guardado. Lo va a leer solamente Oscar.</p></section>
+</main>
+<script>
+'use strict';
+const API=/^(localhost|127\.)/.test(location.hostname)?'http://127.0.0.1:8092/':'https://script.google.com/macros/s/AKfycbxRUfbOcsthxsI4CSnqJWy2nBTNwMbg58ki0ZBuMN0DGXOgGM_eCT07TMfrlp02zzrF/exec';
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nor=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),CL=location.hash.slice(1);
+async function api(fn,...args){if(navigator.onLine===false)throw Error('Estás sin internet. No cierres esta página y probá de nuevo cuando vuelva.');const c=new AbortController,t=setTimeout(()=>c.abort(),6e4);let r;try{r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args}),redirect:'follow',signal:c.signal})).json()}catch(e){throw Error('No se pudo conectar. Probá de nuevo en un momento.')}finally{clearTimeout(t)}if(!r.ok||!r.r||r.r.status!=='OK')throw Error(r.r?.message||'No se pudo conectar. Probá de nuevo en un momento.');return r.r.data}
+const cid='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,10),R={persona:'',equipo:[],pre:[],sinEquipo:false,sinPre:false,respuestas:{}};let L,p=0;
+const Q=[
+{t:'¿Quién sos?',a:'Buscá tu nombre y tocalo.',l:()=>L.pre,k:'persona',falta:'Elegí tu nombre.'},
+{t:'¿Con quién del equipo te sentís cómodo para hablar?',a:'Líderes o colaboradores. Podés elegir más de uno.',l:()=>L.equipo,k:'equipo',m:1,no:'sinEquipo',nt:'Todavía con ninguno',falta:'Elegí al menos uno, o marcá que todavía con ninguno.'},
+{t:'Si tu semana fuera una comida, ¿cuál sería?',a:'Acá no hay respuesta correcta. Bueno, los fideos sin queso son discutibles.',f:'Si tu semana fuera una comida',o:['Milanesa con papas: todo en orden','Fideos sin queso: le falta algo','Guiso de hace tres días: no doy más','Helado de tres gustos: la rompí','Tostada quemada: se podía salvar y no']},
+{t:'¿Con qué PRE te sentís cómodo para hablar?',a:'Podés elegir más de uno, o ninguno.',l:()=>L.pre.filter(x=>x.i!==R.persona),k:'pre',m:1,no:'sinPre',nt:'Con ninguno por ahora',falta:'Elegí al menos uno, o marcá que con ninguno.'},
+{t:'Te llega un mensaje que dice «tenemos que hablar». ¿Qué hacés?',a:'Sinceridad total.',f:'Te llega un «tenemos que hablar»',o:['Me mudo de país','Contesto «jaja» y apago el celu','Repaso todo lo que hice desde 2019','Pregunto «¿bien o mal?» cuatro veces','Voy tranquilo, seguro es para comer algo']}];
+function pinta(){const q=Q[p],m=q.m,v=q.k==='persona'?[R.persona]:q.k?R[q.k]:[R.respuestas[q.f]],op=q.k?q.l().map(x=>[x.i,x.n]):q.o.map(x=>[x,x]);
+$('in').hidden=p>0;$('av').hidden=false;$('av').firstChild.style.width=(p+1)*20+'%';$('av').setAttribute('aria-valuenow',p+1);
+$('f').innerHTML=`<section class="paso"><h2 tabindex="-1">${esc(q.t)}</h2><p class="ay" style="margin-top:-6px">${esc(q.a)}</p>${op.length>9?'<input type="text" id="bu" placeholder="Buscar un nombre" aria-label="Buscar un nombre" autocomplete="off">':''}<div class="li ${op.length>9?'n':''}">${op.map(([i,n])=>`<label class="o" data-b="${esc(nor(n))}"><input type="${m?'checkbox':'radio'}" name="x" value="${esc(i)}"${v.includes(i)?' checked':''}><span>${esc(n)}</span></label>`).join('')||'<p>No hay nadie en la lista.</p>'}</div>${q.no?`<div class="li"><label class="o sep"><input type="checkbox" id="nin"${R[q.no]?' checked':''}><span>${q.nt}</span></label></div>`:''}</section><p id="mal" role="alert" hidden></p><div class="fil">${p?'<button type="button" class="b s" id="atr">Volver</button>':'<span></span>'}<button class="b" id="ok">${p===4?'Enviar':'Seguir'}</button></div>`;
+const X=[...document.querySelectorAll('[name=x]')],toma=()=>{const c=X.filter(e=>e.checked).map(e=>e.value);if(q.k==='persona'){R.persona=c[0]||'';R.pre=R.pre.filter(i=>i!==R.persona)}else if(q.k)R[q.k]=c;else R.respuestas[q.f]=c[0]||''};
+X.forEach(e=>e.onchange=()=>{if(q.no&&e.checked){R[q.no]=false;$('nin').checked=false}toma();$('mal').hidden=true});
+if($('nin'))$('nin').onchange=e=>{R[q.no]=e.target.checked;if(e.target.checked){X.forEach(x=>x.checked=false);toma()}$('mal').hidden=true};
+if($('bu'))$('bu').oninput=e=>{const b=nor(e.target.value.trim());document.querySelectorAll('.li.n .o').forEach(o=>o.hidden=!!b&&!o.dataset.b.includes(b))};
+if($('atr'))$('atr').onclick=()=>{p--;pinta()};scrollTo(0,0);if(p)document.querySelector('.paso h2').focus({preventScroll:true})}
+const mal=t=>{$('mal').hidden=false;$('mal').textContent=t;$('mal').scrollIntoView({block:'center',behavior:'smooth'})};
+$('f').onsubmit=async e=>{e.preventDefault();const q=Q[p];if(q.k==='persona'?!R.persona:q.k?!R[q.k].length&&!R[q.no]:!R.respuestas[q.f])return mal(q.falta||'Elegí una opción.');if(p<4){p++;return pinta()}
+const b=$('ok');b.disabled=true;b.textContent='Enviando…';try{await api('PRE_ENC_publicoEnviar',CL,{...R,clienteId:cid});$('f').hidden=$('av').hidden=true;$('fin').hidden=false;scrollTo(0,0);$('fin').focus({preventScroll:true})}catch(x){mal(x.message);b.disabled=false;b.textContent='Enviar'}};
+$('f').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='bu')e.preventDefault()};
+const abre=()=>api('PRE_ENC_publico',CL).then(d=>{if(!d.abierta){$('in').hidden=true;$('es').innerHTML='<h2>Por ahora está cerrada</h2><p>Cuando se abra, vas a poder contestar con este mismo link.</p>';return}L=d;$('es').hidden=true;$('f').hidden=false;pinta()}).catch(e=>{$('es').innerHTML=`<p>${esc(e.message)}</p><button class="b" style="margin-top:16px" id="otra">Probar de nuevo</button>`;$('otra').onclick=()=>{$('es').innerHTML='<p>Abriendo…</p>';abre()}});abre();
+</script></body></html>
